@@ -223,8 +223,13 @@ def ctr_meta(site, path: str, title: str, desc: str, lead: str):
         dbits.append(f"1시간 이내 {fmt(st['h1'])}곳")
         d = (f"{REGION_SHORT} 겨울철 아이랑 가기 좋은 실내 나들이·체험·박물관 {fmt(st['n'])}곳("
              + "·".join(dbits) + "). 운영시간·휴무일·요금을 한눈에 확인하세요.")
-        lead += (f" 이 중 실내 시설 {fmt(st['indoor'])}곳, 입장료가 무료로 표기된 곳 "
-                 f"{fmt(st['free'])}곳입니다.")
+        lead_bits = []
+        if st["indoor"]:
+            lead_bits.append(f"실내 시설 {fmt(st['indoor'])}곳")
+        if st["free"]:
+            lead_bits.append(f"입장료가 무료로 표기된 곳 {fmt(st['free'])}곳")
+        if lead_bits:
+            lead += " 이 중 " + ", ".join(lead_bits) + "입니다."
     elif slot == "kids":
         items = site.park_all
         n_kids = _cnt(items, lambda p: p.get("g") == "park_kids")
